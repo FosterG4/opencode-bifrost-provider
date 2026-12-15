@@ -440,7 +440,7 @@ export default Plugin.define({
     const configPath =
       typeof options.bifrostConfigPath === "string"
         ? options.bifrostConfigPath
-        : process.env[CONFIG_PATH_ENV] || ""
+        : process.env[CONFIG_PATH_ENV] || join(homedir(), "bifrost", "data", "config.json")
 
     const stored = ((await ctx.storage.get("settings")) as StoredSettings | undefined) ?? {}
     const disabledList = ((await ctx.storage.get("disabled")) as string[] | undefined) ?? []

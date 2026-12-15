@@ -42,7 +42,7 @@ if [[ "$MODE" == "dev" && "$PLUGIN_DIR" == "${XDG_DATA_HOME:-$HOME/.local/share}
 fi
 
 if [[ "$PRINT_CONFIG" == "1" ]]; then
-  printf '{\n  "plugins": [\n    {\n      "package": "%s",\n      "options": {\n        "refreshIntervalMs": 600000\n      }\n    }\n  ]\n}\n' "$PLUGIN_DIR"
+  printf '{\n  "plugins": [\n    {\n      "package": "%s"\n    }\n  ]\n}\n' "$PLUGIN_DIR"
   exit 0
 fi
 
@@ -188,16 +188,10 @@ if not isinstance(plugins, list):
 
 entry = next((item for item in plugins if matches(item)), None)
 if isinstance(entry, dict):
-    options = entry.get("options")
-    if not isinstance(options, dict):
-        options = {}
     entry["package"] = plugin_dir
-    entry["options"] = options
 else:
-    entry = {"package": plugin_dir, "options": {}}
+    entry = {"package": plugin_dir}
     plugins.append(entry)
-
-entry["options"].setdefault("refreshIntervalMs", 600000)
 
 if raw.strip():
     backup = config_path + ".bak"

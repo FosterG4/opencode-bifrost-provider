@@ -99,7 +99,7 @@ If several dated versions exist, the alias points to the newest one. The exact I
 
 ## Plugin options
 
-`opencode.json` can pass options:
+All options are optional. The plugin defaults to `refreshIntervalMs: 600000` and automatically reads pricing overrides from `~/bifrost/data/config.json` when present (or `BIFROST_CONFIG_PATH`). `opencode.json` can pass options:
 
 ```json
 {
