@@ -1,0 +1,20 @@
+{
+  "name": "opencode-bifrost-provider",
+  "version": "1.0.0",
+  "description": "OpenCode provider plugin for Bifrost: /connect integration, automatic model discovery and pricing metadata.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./tui": "./src/tui.ts",
+    "./rpc": "./src/rpc.ts"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "@opencode/plugin": "^2.5.1"
+  }
+}

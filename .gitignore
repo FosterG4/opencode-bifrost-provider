@@ -1,0 +1,9 @@
+.git/
+node_modules/
+*.log
+.env
+.env.*
+opencode.json
+opencode.jsonc
+*.bak
+.DS_Store
