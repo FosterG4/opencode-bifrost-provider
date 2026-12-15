@@ -640,10 +640,9 @@ export default Plugin.define({
           ],
         },
       })
-      editor.method.update({
-        integrationID: INTEGRATION_ID,
-        method: { type: "env", names: [KEY_ENV] },
-      })
+      // BIFROST_API_KEY is still used as a fallback by getAccess(), but we
+      // don't register a separate env connection: when the key is also saved
+      // via /connect, OpenCode lists Bifrost twice (stored + environment).
     })
 
     // 2. Register the provider from the current discovered inventory.

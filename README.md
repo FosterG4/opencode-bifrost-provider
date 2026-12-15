@@ -56,7 +56,7 @@ If your OpenCode config uses JSONC comments, the script writes a backup next to 
 4. Paste the key. Set the gateway URL if Bifrost is not on `http://127.0.0.1:8080` (with or without `/v1`).
 5. Pick a model with `/models`, for example `bifrost/deepseek-v4.1-flash`.
 
-The environment method also works: set `BIFROST_API_KEY` before starting OpenCode.
+The plugin also uses `BIFROST_API_KEY` automatically as a fallback when no key is saved via `/connect`. It is not registered as a second `/connect` connection, so Bifrost appears only once in the integration/auth list.
 
 ### Environment variables
 
