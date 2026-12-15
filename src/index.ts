@@ -380,14 +380,14 @@ function buildModels(
     }
     models.push(model)
   }
-  return [...withFriendlyAliases(models, disabled), ...models]
+  return applyFriendlyAliases(models, disabled)
 }
 
 // DEPLOY/... IDs are long and versioned (for example
-// DEPLOY/deepseek-ai/deepseek-v4.1-flash-1214). Keep those exact IDs, but also
-// expose a stable short ID such as deepseek-v4.1-flash so sessions and scripts
-// written against the old static provider config keep working.
-function withFriendlyAliases(models: any[], disabled: Set<string>) {
+// DEPLOY/deepseek-ai/deepseek-v4.1-flash-1214). Expose the newest version under
+// a stable short ID such as deepseek-v4.1-flash (still routing with the full
+// gateway model ID) so old sessions keep working without listing duplicates.
+function applyFriendlyAliases(models: any[], disabled: Set<string>) {
   const existing = new Set(models.map((model) => String(model.id)))
   const chosen = new Map<string, { model: any; score: string }>()
   for (const model of models) {
@@ -399,13 +399,13 @@ function withFriendlyAliases(models: any[], disabled: Set<string>) {
     const current = chosen.get(alias)
     if (!current || id > current.score) chosen.set(alias, { model, score: id })
   }
-  return Array.from(chosen, ([alias, { model }]) => ({
-    ...structuredClone(model),
-    id: Model.ID.make(alias),
-    modelID: model.modelID ?? Model.ID.make(model.id),
-    name: model.name,
-    enabled: !disabled.has(alias),
-  }))
+  for (const [alias, { model }] of chosen) {
+    const fullID = String(model.id)
+    model.modelID = model.modelID ?? Model.ID.make(fullID)
+    model.id = Model.ID.make(alias)
+    model.enabled = !disabled.has(alias) && !disabled.has(fullID)
+  }
+  return models
 }
 
 function formatCost(cost: any[]) {

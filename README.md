@@ -95,7 +95,7 @@ Model IDs and names come from `/v1/models`. OpenCode needs more metadata than Bi
 | `DEPLOY/deepseek-ai/deepseek-v4.1-flash-1214` | `deepseek-v4.1-flash` |
 | `DEPLOY/zai-org/glm-5.3-flash` | `glm-5.3-flash` |
 
-If several dated versions exist, the alias points to the newest one. The exact IDs remain available too.
+If several dated versions exist, the newest one is exposed under the alias, while older versions keep their full IDs. Requests still use the full gateway model ID, so model discovery lists each Bifrost model only once.
 
 ## Plugin options
 
